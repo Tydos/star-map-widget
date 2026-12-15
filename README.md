@@ -7,9 +7,9 @@ It redraws every 30 minutes. During the day it shows tonight at 9 pm.
 
 ![Sky map for New York, December 15 2026, 9 pm](docs/sky-map.png)
 
-| Large widget | Medium widget |
+| Large widget | Medium and small widgets |
 | --- | --- |
-| ![Large widget](docs/widget-large.png) | ![Medium widget](docs/widget-medium.png) |
+| ![Large widget](docs/widget-large.png) | ![Medium widget](docs/widget-medium.png) <br> ![Small widget](docs/widget-small.png) |
 
 ![Extra large widget](docs/widget-extra-large.png)
 
@@ -19,8 +19,12 @@ Under the map is a list: sunset, when the sky gets fully dark, sunrise, the Moon
 when it rises or sets during the night, which planets are up, the next full and new moon,
 and sunset plus moon phase for the next five nights.
 
-Sizes: small (map only), medium (map and a short list), large (map with the list below),
-extra large (map and the full list).
+Each map is labeled with the moment it shows, such as "Tonight · 9:00 PM" or "Live · 11:42 PM".
+Sun times sit on one line with symbols, planets that are up now are highlighted, and planets
+still to rise show an up arrow with their rising time.
+
+Sizes: small (map and time), medium (map and a short list), large (big map with sun times beside
+it, Moon and planets below), extra large (map and the full list with the coming nights).
 
 ## Build and install
 

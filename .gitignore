@@ -5,3 +5,4 @@ DerivedData/
 StarMap.xcodeproj/
 xcuserdata/
 .DS_Store
+.claude/

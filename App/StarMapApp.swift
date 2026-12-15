@@ -19,7 +19,7 @@ struct PreviewWindow: View {
     var body: some View {
         VStack(spacing: 12) {
             let skyTime = NightSkyTime.timeToDraw(for: Date())
-            if let image = StarMapRenderer().image(date: skyTime, location: permission.location, pixelSize: 800) {
+            if let image = StarMapRenderer().image(date: skyTime, location: permission.location, pixelSize: 800, caption: MapCaption.text(skyTime: skyTime, now: Date())) {
                 Image(decorative: image, scale: 2)
             }
             NightSummaryView(summary: NightSummaryBuilder.make(skyTime: skyTime, location: permission.location), length: .long)

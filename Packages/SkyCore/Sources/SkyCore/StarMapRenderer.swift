@@ -9,8 +9,8 @@ public struct StarMapRenderer {
         self.catalog = catalog
     }
 
-    // Returns a square image of the sky, `pixelSize` pixels wide.
-    public func image(date: Date, location: ObserverLocation, pixelSize: Int) -> CGImage? {
+    // Returns a square image of the sky, `pixelSize` pixels wide, with an optional time caption on the ring.
+    public func image(date: Date, location: ObserverLocation, pixelSize: Int, caption: String? = nil) -> CGImage? {
         guard let context = CGContext(
             data: nil,
             width: pixelSize,
@@ -59,6 +59,9 @@ public struct StarMapRenderer {
 
         SkyBackdrop.drawHorizonLine(context: context, center: center, radius: skyRadius)
         drawDirections(context: context, center: center, skyRadius: skyRadius, outerRadius: outerRadius)
+        if let caption = caption {
+            MapCaption.draw(caption, context: context, center: center, skyRadius: skyRadius, outerRadius: outerRadius)
+        }
         return context.makeImage()
     }
 
