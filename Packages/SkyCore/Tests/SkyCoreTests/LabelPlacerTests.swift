@@ -16,3 +16,17 @@ struct LabelPlacerTests {
         #expect(!second)
     }
 }
+
+struct LabelPlacerSideTests {
+    @Test func takenRightSideMovesLabelElsewhere() {
+        let context = CGContext(data: nil, width: 200, height: 200, bitsPerComponent: 8, bytesPerRow: 0,
+                                space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+        var placer = LabelPlacer()
+        let dot = CGPoint(x: 100, y: 100)
+        placer.reserve(CGRect(x: 103, y: 90, width: 60, height: 20))
+        placer.placeBeside("Saturn", dot: dot, dotRadius: 2, size: 10, color: MapPalette.starName,
+                           mapCenter: dot, mapRadius: 95, in: context)
+        #expect(!placer.isFree(CGRect(x: 40, y: 95, width: 50, height: 10)))
+    }
+}

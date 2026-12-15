@@ -24,13 +24,21 @@ extra large (map and the full list).
 
 ## Build and install
 
+You need Xcode (from the App Store) and XcodeGen.
+
 ```
-cd ~/StarMapWidget
+brew install xcodegen
+git clone https://github.com/Tydos/star-map-widget.git
+cd star-map-widget
 xcodegen
-xcodebuild -project StarMap.xcodeproj -scheme StarMap -configuration Debug -derivedDataPath build build
+xcodebuild -project StarMap.xcodeproj -scheme StarMap -configuration Debug -derivedDataPath build \
+  CODE_SIGN_IDENTITY="-" CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="" build
+mkdir -p ~/Applications
 cp -R build/Build/Products/Debug/StarMap.app ~/Applications/
 open ~/Applications/StarMap.app
 ```
+
+The build line above signs the app for this Mac only.
 
 For a stable install, open StarMap.xcodeproj in Xcode, sign in under Xcode > Settings > Accounts,
 and pick your Apple ID as the Team for both targets. Without a Team the app is signed for this Mac

@@ -18,17 +18,25 @@ enum SolarSystemLayer {
     static func draw(date: Date, center: CGPoint, mapRadius: Double, labels: inout LabelPlacer, context: CGContext,
                      toCanvas: (Double, Double) -> (point: CGPoint, altitude: Double)) {
         let labelSize = CGFloat(mapRadius < 250 ? mapRadius / 9.0 : mapRadius / 16.0)
-        drawMoon(date: date, center: center, mapRadius: mapRadius, labelSize: labelSize, labels: &labels, context: context, toCanvas: toCanvas)
+        let radius = max(1.6, mapRadius / 75.0)
 
+        // Dots first, each marked as taken, so no label can cover a planet.
+        var shownPlanets: [(name: String, point: CGPoint)] = []
         for planet in SolarSystemBody.planets {
             let sky = planet.skyCoordinate(on: date)
             let spot = toCanvas(sky.rightAscension, sky.declination)
             if spot.altitude < 0 {
                 continue
             }
-            let radius = max(1.6, mapRadius / 75.0)
             StarGlow.draw(at: spot.point, coreRadius: radius, color: planetColor(planet), magnitude: -2, in: context)
-            labels.placeBeside(planet.name, dot: spot.point, dotRadius: radius, size: labelSize, color: labelColor,
+            labels.reserve(CGRect(x: spot.point.x - radius, y: spot.point.y - radius, width: radius * 2, height: radius * 2))
+            shownPlanets.append((planet.name, spot.point))
+        }
+
+        drawMoon(date: date, center: center, mapRadius: mapRadius, labelSize: labelSize, labels: &labels, context: context, toCanvas: toCanvas)
+
+        for shown in shownPlanets {
+            labels.placeBeside(shown.name, dot: shown.point, dotRadius: radius, size: labelSize, color: labelColor,
                                mapCenter: center, mapRadius: mapRadius, in: context)
         }
     }

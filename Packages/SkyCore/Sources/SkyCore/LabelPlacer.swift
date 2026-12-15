@@ -20,16 +20,44 @@ struct LabelPlacer {
         taken.append(area)
     }
 
-    // Puts a label to the right of a dot, or to its left if the right side would run off the round map.
+    // Puts a label next to a dot: right, left, above, or below, whichever is first free and inside the map.
     mutating func placeBeside(_ text: String, dot: CGPoint, dotRadius: Double, size: CGFloat, color: CGColor,
                               mapCenter: CGPoint, mapRadius: Double, in context: CGContext) {
-        var labelPoint = CGPoint(x: dot.x + dotRadius + 3, y: dot.y - size / 3)
-        let box = MapText.frame(text, at: labelPoint, size: size, centered: false)
-        let farX = box.maxX - mapCenter.x
-        let farY = box.midY - mapCenter.y
-        if (farX * farX + farY * farY).squareRoot() > mapRadius {
-            labelPoint.x = dot.x - dotRadius - 3 - box.width
+        let width = MapText.frame(text, at: .zero, size: size, centered: false).width
+        let gap = dotRadius + 3
+        let candidates = [
+            CGPoint(x: dot.x + gap, y: dot.y - size / 3),
+            CGPoint(x: dot.x - gap - width, y: dot.y - size / 3),
+            CGPoint(x: dot.x - width / 2, y: dot.y + gap),
+            CGPoint(x: dot.x - width / 2, y: dot.y - gap - size)
+        ]
+        for point in candidates {
+            let box = MapText.frame(text, at: point, size: size, centered: false)
+            if isInside(box, center: mapCenter, radius: mapRadius) && isFree(box.insetBy(dx: -2, dy: -1)) {
+                _ = place(text, at: point, size: size, color: color, centered: false, in: context)
+                return
+            }
         }
-        _ = place(text, at: labelPoint, size: size, color: color, centered: false, in: context)
+    }
+
+    func isFree(_ box: CGRect) -> Bool {
+        for other in taken where other.intersects(box) {
+            return false
+        }
+        return true
+    }
+
+    // True when all four corners of the box sit inside the round map.
+    func isInside(_ box: CGRect, center: CGPoint, radius: Double) -> Bool {
+        let corners = [CGPoint(x: box.minX, y: box.minY), CGPoint(x: box.maxX, y: box.minY),
+                       CGPoint(x: box.minX, y: box.maxY), CGPoint(x: box.maxX, y: box.maxY)]
+        for corner in corners {
+            let dx = corner.x - center.x
+            let dy = corner.y - center.y
+            if (dx * dx + dy * dy).squareRoot() > radius {
+                return false
+            }
+        }
+        return true
     }
 }
