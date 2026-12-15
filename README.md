@@ -1,0 +1,60 @@
+# Star Map widget
+
+<img src="docs/icon.png" width="96" alt="Star Map app icon">
+
+A macOS widget that shows the night sky above you, with the Moon and the bright planets.
+It redraws every 30 minutes. During the day it shows tonight at 9 pm.
+
+![Sky map for New York, December 15 2026, 9 pm](docs/sky-map.png)
+
+| Large widget | Medium widget |
+| --- | --- |
+| ![Large widget](docs/widget-large.png) | ![Medium widget](docs/widget-medium.png) |
+
+![Extra large widget](docs/widget-extra-large.png)
+
+Screenshots are drawn for New York on December 15, 2026 at 9 pm.
+
+Under the map is a list: sunset, when the sky gets fully dark, sunrise, the Moon's phase and
+when it rises or sets during the night, which planets are up, the next full and new moon,
+and sunset plus moon phase for the next five nights.
+
+Sizes: small (map only), medium (map and a short list), large (map with the list below),
+extra large (map and the full list).
+
+## Build and install
+
+```
+cd ~/StarMapWidget
+xcodegen
+xcodebuild -project StarMap.xcodeproj -scheme StarMap -configuration Debug -derivedDataPath build build
+cp -R build/Build/Products/Debug/StarMap.app ~/Applications/
+open ~/Applications/StarMap.app
+```
+
+For a stable install, open StarMap.xcodeproj in Xcode, sign in under Xcode > Settings > Accounts,
+and pick your Apple ID as the Team for both targets. Without a Team the app is signed for this Mac
+only, and macOS forgets the location permission after every rebuild.
+
+## Add it to the desktop
+
+Right-click the desktop, choose Edit Widgets, search for "Star Map", and drag it out.
+
+## Keep it in color when you're using other apps
+
+System Settings > Desktop & Dock > Widgets > Widget style: choose Full-color.
+On Automatic, macOS fades desktop widgets whenever another app is in front.
+
+## Where things are
+
+- `Packages/SkyCore`: star, Sun, Moon, and planet math, the nightly list, and drawing. Run `swift test` there.
+- `App`: the small app that carries the widget, plus its icon.
+- `Widget`: the widget itself.
+- `Tools/make-icon.swift`: draws the app icon. Run `swift Tools/make-icon.swift out.png`.
+
+## Sources
+
+- Stars and constellation lines: d3-celestial by Olaf Frohn (BSD license, see THIRD_PARTY_NOTICES.md).
+- Planets and Sun: JPL "Approximate Positions of the Planets".
+- Moon: Paul Schlyter, "How to compute planetary positions".
+- Tests check results against JPL Horizons and the US Naval Observatory.
