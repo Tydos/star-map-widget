@@ -28,9 +28,7 @@ public struct SunStrip: View {
 }
 
 private struct SunStripItem: View {
-    static let symbolColor = Color(red: 0.95, green: 0.55, blue: 0.30)
-    static let textColor = Color(red: 0.82, green: 0.86, blue: 0.95)
-    static let brightTextColor = Color(red: 0.95, green: 0.97, blue: 1.0)
+    @Environment(\.nightPalette) private var palette
 
     let symbol: String
     let value: String
@@ -39,11 +37,11 @@ private struct SunStripItem: View {
     var body: some View {
         HStack(spacing: 3) {
             Image(systemName: symbol)
-                .foregroundStyle(SunStripItem.symbolColor)
+                .foregroundStyle(palette.accent)
             Text(value)
                 .monospacedDigit()
                 .fontWeight(highlighted ? .semibold : .regular)
-                .foregroundStyle(highlighted ? SunStripItem.brightTextColor : SunStripItem.textColor)
+                .foregroundStyle(highlighted ? palette.bright : palette.text)
                 .lineLimit(1)
         }
     }

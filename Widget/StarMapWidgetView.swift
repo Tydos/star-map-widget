@@ -9,6 +9,7 @@ struct StarMapWidgetView: View {
 
     var body: some View {
         content
+            .adaptiveNightPalette()
             .containerBackground(for: .widget) {
                 Color(red: 0.02, green: 0.03, blue: 0.08)
             }
@@ -73,12 +74,13 @@ struct LargeLayout: View {
 // The small "Tonight · 9:00 PM" note shown when the map is too small to carry it.
 struct CaptionText: View {
     let text: String
+    @Environment(\.nightPalette) private var palette
 
     var body: some View {
         Text(text)
             .font(.caption2)
             .monospacedDigit()
-            .foregroundStyle(Color(red: 0.70, green: 0.78, blue: 0.95).opacity(0.85))
+            .foregroundStyle(palette.muted.opacity(0.85))
             .lineLimit(1)
     }
 }

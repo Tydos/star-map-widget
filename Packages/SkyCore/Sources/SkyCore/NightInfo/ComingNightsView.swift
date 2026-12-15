@@ -1,24 +1,28 @@
 // A small table of the next few evenings: day, sunset time, and how full the Moon is.
 import SwiftUI
 
-struct ComingNightsView: View {
-    static let accent = Color(red: 0.95, green: 0.55, blue: 0.30)
-    static let textColor = Color(red: 0.82, green: 0.86, blue: 0.95)
+public struct ComingNightsView: View {
+    @Environment(\.nightPalette) private var palette
 
     let nights: [NightForecast]
     let southernHemisphere: Bool
 
-    var body: some View {
+    public init(nights: [NightForecast], southernHemisphere: Bool) {
+        self.nights = nights
+        self.southernHemisphere = southernHemisphere
+    }
+
+    public var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Label("Coming nights", systemImage: "calendar")
-                .foregroundStyle(Self.accent)
+                .foregroundStyle(palette.accent)
             Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: 3) {
                 ForEach(Array(nights.enumerated()), id: \.offset) { _, night in
                     GridRow {
                         Text(night.day, format: .dateTime.weekday(.abbreviated).day())
                         HStack(spacing: 3) {
                             Image(systemName: "sunset.fill")
-                                .foregroundStyle(Self.accent)
+                                .foregroundStyle(palette.accent)
                             Text(NightFormat.time(night.sunset))
                         }
                         HStack(spacing: 3) {
@@ -29,7 +33,7 @@ struct ComingNightsView: View {
                 }
             }
             .monospacedDigit()
-            .foregroundStyle(Self.textColor.opacity(0.85))
+            .foregroundStyle(palette.text.opacity(0.85))
         }
     }
 }

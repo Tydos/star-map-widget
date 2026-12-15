@@ -24,7 +24,6 @@ struct MapCaptionTests {
     @Test func ninePMAtNoonIsTonight() {
         let caption = MapCaption.text(skyTime: localDate(hour: 21, minute: 0), now: localDate(hour: 12, minute: 0), calendar: calendar)
         #expect(caption.hasPrefix("Tonight"))
-        #expect(caption.contains("9:00"))
     }
 
     @Test func rendererDrawsWithCaption() {

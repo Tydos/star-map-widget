@@ -4,6 +4,7 @@ import SwiftUI
 public struct PlanetChips: View {
     let planets: [PlanetSighting]
     let columns: Int
+    @Environment(\.nightPalette) private var palette
 
     public init(planets: [PlanetSighting], columns: Int) {
         self.planets = planets
@@ -13,7 +14,7 @@ public struct PlanetChips: View {
     public var body: some View {
         if planets.isEmpty {
             Text("No bright planets tonight")
-                .foregroundStyle(PlanetChip.textColor.opacity(0.6))
+                .foregroundStyle(palette.text.opacity(0.6))
         } else {
             Grid(alignment: .leading, horizontalSpacing: 4, verticalSpacing: 4) {
                 ForEach(rows.indices, id: \.self) { rowIndex in
@@ -43,10 +44,8 @@ public struct PlanetChips: View {
 
 // One planet: a colored dot, its name, and where it is now or when it rises.
 private struct PlanetChip: View {
-    static let textColor = Color(red: 0.82, green: 0.86, blue: 0.95)
-    static let brightColor = Color(red: 0.95, green: 0.97, blue: 1.0)
-
     let planet: PlanetSighting
+    @Environment(\.nightPalette) private var palette
 
     var body: some View {
         HStack(spacing: 4) {
@@ -60,7 +59,7 @@ private struct PlanetChip: View {
         .padding(.horizontal, 6)
         .padding(.vertical, 3)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 6))
+        .background(palette.chipBackground, in: RoundedRectangle(cornerRadius: 6))
         .opacity(isUpNow ? 1.0 : 0.7)
     }
 
@@ -71,12 +70,12 @@ private struct PlanetChip: View {
             let name = Text(planet.name).fontWeight(.semibold)
             return Text("\(name) \(direction) \(altitude)\u{00B0}")
                 .monospacedDigit()
-                .foregroundColor(PlanetChip.brightColor)
+                .foregroundColor(palette.bright)
         case .rises(let date):
             let arrow = Text(Image(systemName: "arrow.up"))
             return Text("\(planet.name) \(arrow) \(NightFormat.time(date))")
                 .monospacedDigit()
-                .foregroundColor(PlanetChip.textColor)
+                .foregroundColor(palette.text)
         }
     }
 

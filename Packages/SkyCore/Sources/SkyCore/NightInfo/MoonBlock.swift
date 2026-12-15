@@ -6,8 +6,7 @@ public struct MoonBlock: View {
     let showTimes: Bool
     let showNextPhases: Bool
 
-    private let textColor = Color(red: 0.82, green: 0.86, blue: 0.95)
-    private let brightColor = Color(red: 0.95, green: 0.97, blue: 1.0)
+    @Environment(\.nightPalette) private var palette
 
     public init(summary: NightSummary, showTimes: Bool, showNextPhases: Bool) {
         self.summary = summary
@@ -21,17 +20,17 @@ public struct MoonBlock: View {
             VStack(alignment: .leading, spacing: 1) {
                 Text(phaseLine)
                     .fontWeight(.semibold)
-                    .foregroundStyle(brightColor)
+                    .foregroundStyle(palette.bright)
                     .monospacedDigit()
                 if showTimes {
                     Text(timesLine)
-                        .foregroundStyle(textColor)
+                        .foregroundStyle(palette.text)
                         .monospacedDigit()
                 }
                 if showNextPhases {
                     Text(nextPhasesLine)
                         .font(.caption2)
-                        .foregroundStyle(textColor.opacity(0.65))
+                        .foregroundStyle(palette.text.opacity(0.65))
                         .monospacedDigit()
                 }
             }
